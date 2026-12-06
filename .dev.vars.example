@@ -1,0 +1,20 @@
+# Google Cloud OAuth 2.0 Web Application credentials
+GOOGLE_CLIENT_ID=your-client-id.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=GOCSPX-your-client-secret
+
+# 64-character hex key for AES-256-GCM token encryption
+# Generate with: node scripts/generate-secret.mjs
+TOKEN_ENCRYPTION_KEY=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+
+# Optional: Comma-separated list of allowed Google account emails
+# ALLOWED_EMAILS=you@example.com
+
+# Optional: Google Cloud project ID for x-goog-user-project header
+# GOOGLE_CLOUD_PROJECT=your-gcp-project-id
+
+# Optional: Static OAuth client credentials if you prefer manual setup instead of DCR
+# MCP_CLIENT_ID=colab-mcp-bridge-client
+# MCP_CLIENT_SECRET=your-static-mcp-client-secret
+
+# Optional: Additional allowed OAuth redirect hosts (comma-separated, supports *.example.com)
+# ALLOWED_REDIRECT_HOSTS=

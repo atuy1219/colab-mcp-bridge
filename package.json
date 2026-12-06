@@ -1,0 +1,33 @@
+{
+  "name": "colab-mcp-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Stateless OAuth 2.1 + Streamable HTTP MCP proxy bridging Gemini Web and other MCP clients to Google Colab's hosted MCP endpoint.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test tests/*.test.mjs",
+    "secret": "node scripts/generate-secret.mjs",
+    "check": "npm test && wrangler deploy --dry-run"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.147.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "GOOGLE_CLIENT_ID": {
+        "description": "Google Cloud OAuth 2.0 Web アプリケーションのクライアント ID"
+      },
+      "GOOGLE_CLIENT_SECRET": {
+        "description": "Google Cloud OAuth 2.0 Web アプリケーションのクライアント シークレット"
+      },
+      "TOKEN_ENCRYPTION_KEY": {
+        "description": "トークン暗号化用の 64 桁 16 進キー（node scripts/generate-secret.mjs で生成）"
+      }
+    }
+  }
+}
